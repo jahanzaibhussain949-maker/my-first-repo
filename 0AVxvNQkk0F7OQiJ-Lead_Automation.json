@@ -1,0 +1,787 @@
+{
+  "name": "Lead Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Classify the following lead message into exactly ONE category: Hot, Warm, or Cold.\n\nRules:\n- Hot: The customer wants to buy soon, has a clear deadline, or mentions a budget.\n- Warm: The customer is interested but is not ready to purchase yet.\n- Cold: The customer is only browsing and has no clear buying intention.\n\nLead Message:\n{{ $json.Message }}\n\nReturn ONLY one word: Hot, Warm, or Cold.\nDo not provide explanations or additional text."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -672,
+        -352
+      ],
+      "id": "9f343b1c-8e0f-477e-9587-f3b71a14f34b",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "28uoeVmAkzVo97tz",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2cfb29ce-1164-4903-866c-82f80ca009b8",
+              "name": "Name",
+              "value": "={{ $('Webhook').item.json.body.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "6e49dce1-dc42-4d74-855c-7ee2f9e65caf",
+              "name": "Email",
+              "value": "={{ $('Webhook').item.json.body.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "86d7839a-a4a4-45e8-80da-051dacc03ee8",
+              "name": "Company",
+              "value": "={{ $('Webhook').item.json.body.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "a0eabd09-3312-44d7-b2ab-0fb427dacba5",
+              "name": "Message",
+              "value": "={{ $('Webhook').item.json.body.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "3676ceaf-5e56-4d0e-9862-40385a214c1b",
+              "name": "Score",
+              "value": "={{ $json.content.parts[0].text.trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -320,
+        -352
+      ],
+      "id": "6cdb7146-ffe6-4c88-aa9e-efb74111cda7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "Ali",
+            "Company": "Test Co",
+            "Email": "ali@gmail.com",
+            "Message": "mujhe kal tak quote chaiye  mera budget 5 lakh tak hai",
+            "Score": "HOT",
+            "Date": "2026-12-19",
+            "Lead Category": "=Lead Category",
+            "Lead Status": "Lead  Status",
+            "Priority": "Priority"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Category",
+              "displayName": "Lead Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        -352
+      ],
+      "id": "299e759b-610a-4f4b-97b2-e79dc7337e66",
+      "name": "Append row in sheet",
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LxUkXrhSxJs5kCng",
+          "name": "Google Sheets account 5"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "70b0e8af-e18e-4766-83b4-f01229ca48c0",
+              "leftValue": "={{ $json.Score }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        128,
+        -352
+      ],
+      "id": "f7df532f-5d2a-4b3d-84b2-466e0b97b708",
+      "name": "If",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c351f19b-987c-4942-919a-53d0b9899b1f",
+              "name": "priority",
+              "value": "High",
+              "type": "string"
+            },
+            {
+              "id": "71dd2e90-36a8-4fcc-8a77-6259ea0b43a4",
+              "name": "Lead Status",
+              "value": "immediate Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "54c0bd69-fb01-47ae-85c2-7a6277e285d4",
+              "name": "Lead category",
+              "value": "Hot",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -544
+      ],
+      "id": "e7e39f24-06cb-4182-bc36-0b2958a06b18",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Score }}",
+                    "rightValue": "Warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "50e5a0aa-7cb8-4da1-8490-62f5752741fe"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a1df5f94-0751-4e22-baa5-d42b562c53ef",
+                    "leftValue": "={{ $json.Score }}",
+                    "rightValue": "Cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        352,
+        -256
+      ],
+      "id": "3a8d961a-a834-4ca0-a699-2eb0e14dbf67",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c387be0b-5bbc-4595-b5a1-dc473f63e020",
+              "name": "priority",
+              "value": "Medium",
+              "type": "string"
+            },
+            {
+              "id": "41aea984-d7e0-47db-abaf-eba9258d520d",
+              "name": "Lead Status",
+              "value": "Follow-up Required",
+              "type": "string"
+            },
+            {
+              "id": "90865611-cd9e-410f-81ed-92c95f617399",
+              "name": "Lead category",
+              "value": "Warm",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -352
+      ],
+      "id": "cd29df69-7ff4-4861-a666-a12ae3131baf",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc593c86-4d69-4776-9b0e-61608f5f1359",
+              "name": "priority",
+              "value": "Low",
+              "type": "string"
+            },
+            {
+              "id": "bab2d1b4-5241-4c97-ac7e-b0261ccc29d2",
+              "name": "Lead Status",
+              "value": "Long-term Nurture",
+              "type": "string"
+            },
+            {
+              "id": "c337d5df-d94a-4f47-a7d8-301d5f459b3a",
+              "name": "Lead category",
+              "value": "Cold",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -160
+      ],
+      "id": "5efd67c1-87e0-4ba7-ad80-7bf6470ae6ef",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-from.html",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -1120,
+        -352
+      ],
+      "id": "49f63a4b-9580-4ec9-bfe3-4bf77109456f",
+      "name": "Webhook",
+      "webhookId": "7bd73fb5-bc81-46b0-bde5-26497bbf77c6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3defa7d7-a2dd-4144-9920-9678b8473507",
+              "name": "name",
+              "value": "={{ $json.body.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "3bd9b1df-86c3-4cc8-9213-57d32222fc51",
+              "name": "Email",
+              "value": "={{ $json.body.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "0fa0469c-660d-4cc2-8108-621b536b54a4",
+              "name": "Company",
+              "value": "={{ $json.body.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "59ede6b3-b695-4ca2-8832-a300d3b94c8e",
+              "name": "Message",
+              "value": "={{ $json.body.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "18b98161-aa3a-4149-96a8-170e0bab4a9d",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -896,
+        -352
+      ],
+      "id": "28cb9a97-28d7-4500-835e-548b7f402302",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-qkfAS53wgOlU1ZFjBMJ_DHRY_8X5AwhqT1rPdtTzlc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Company": "={{ $json.Company }}",
+            "Message": "={{ $json.Message }}",
+            "Score": "={{ $json.Score }}",
+            "Date": "={{ $json.Date }}",
+            "Priority": "={{ $json.priority }}",
+            "Lead Status": "={{ $json[\"Lead Status\"] }}",
+            "Lead Category": "={{ $json[\"Lead category\"] }}"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Category",
+              "displayName": "Lead Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        -352
+      ],
+      "id": "df83a9e5-4234-4441-a468-7de24985e807",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LxUkXrhSxJs5kCng",
+          "name": "Google Sheets account 5"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "On form submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "active": true
+}
